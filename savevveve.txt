@@ -1,8 +1,4 @@
-taskkill /F /PID <PID>
-netstat -ano | findstr :8080
 
-
-taskkill /F /PID 4460
 
 
 Lack of Automated Configuration Management Violates KSI-SVC-ACM
