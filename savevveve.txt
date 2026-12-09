@@ -1,1 +1,134 @@
 
+KSI-SVC-ACM
+
+About
+
+KSI-SVC-ACM stands for Automating Configuration Management, a Key Security Indicator within the Service Configuration theme of the FedRAMP 20x framework.
+
+FedRAMP 20x emphasizes ongoing, measurable security outcomes supported by automation rather than relying solely on point-in-time assessments. ACM focuses on managing machine-based resource configurations through automation and persistently reviewing them for drift.
+
+What is configuration?
+
+Configuration means the settings that determine how a system operates. For example, a virtual machine in Google Cloud can have the following settings:
+
+Configuration
+
+Example approved setting
+
+Operating system
+
+Ubuntu
+
+Machine type
+
+e2-medium
+
+Firewall and SSH
+
+Restricted to authorized access
+
+Disk encryption
+
+Enabled
+
+Logging
+
+Required logs enabled
+
+Public IP
+
+Disabled
+
+Network
+
+Private VPC
+
+Service account
+
+Restricted permissions
+
+Configurations exist for virtual machines, databases, containers, storage buckets, networks and applications.
+
+What is configuration management?
+
+Configuration management is the process of defining, maintaining and controlling resource settings throughout their lifecycle. An approved baseline is a standard set of settings that each applicable resource is expected to follow. For example, production VMs may require private networking, encryption and restricted access.
+
+
+Problem
+
+Consider an environment with 10,000 servers. Each server must follow approved security requirements, such as encryption, restricted public access and logging. Manually configuring and checking every server is inefficient and prone to mistakes.
+
+Even when a resource is created correctly, its settings can change over time because of manual updates, software changes, incorrect deployments or automation failures. This is known as configuration drift.
+
+Example of configuration drift
+
+Setting
+
+Approved baseline
+
+Actual configuration
+
+Result
+
+Public access
+
+Disabled
+
+Enabled
+
+Drift
+
+Encryption
+
+Enabled
+
+Enabled
+
+Matches
+
+Required logging
+
+Enabled
+
+Disabled
+
+Drift
+
+Two settings differ from the approved baseline. A developer might temporarily enable public access for troubleshooting and forget to restore it. Unexpected changes are not necessarily malicious, but each must be evaluated.
+
+To demonstrate KSI-SVC-ACM in GCP, we need three capabilities:
+
+Approved baseline: Define the intended configuration for in-scope machine-based resources.
+
+Automated configuration management: Create and maintain resource configurations using an approved, repeatable process.
+
+Persistent drift review: Compare actual settings with approved settings on an ongoing basis, identify deviations and record the results.
+
+Without these capabilities, resources can remain misconfigured without detection, increasing security risks and making compliance difficult to demonstrate.
+
+
+Implementation in GCP
+
+1. Define and deploy approved configurations
+
+Use Terraform with Infrastructure Manager to define resource settings as code. Maintain the approved configuration in a version-controlled repository and deploy resources through an authorized automated process.
+
+2. Enforce intended configurations
+
+Use Organization Policy to prevent supported prohibited settings. For example, require automatic upgrade schedules for eligible new Workbench instances using the ainotebooks.requireAutoUpgradeSchedule constraint. Review existing instances separately.
+
+3. Detect configuration drift
+
+Use Cloud Asset Inventory to track supported changes to resource configurations. Send change events through Pub/Sub to a Cloud Run function that compares the actual setting with the approved baseline. Use Cloud Scheduler to trigger periodic Terraform plans or service API checks to verify settings and catch missed changes.
+
+4. Remediate and collect evidence
+
+Record the drift in Cloud Logging, notify the responsible team and restore the approved configuration through an authorized workflow. Recheck the resource and retain the baseline, detected difference, timestamps and remediation result as evidence.
+
+Practical example
+
+Deploy a Cloud Storage bucket with versioning enabled through Terraform. In an authorized sandbox, disable versioning to simulate drift. The automated comparison detects the deviation, reports it and verifies that versioning has been restored following remediation.
+
+KSI-CNA-EIS (Enforcing Intended State), the reported secondary mapping in Audit Manager, supports ACM through intended-state assessment and enforcement. The Workbench upgrade-schedule check is one example. Separate evidence is still needed to demonstrate automated configuration management and persistent drift review across the ACM scope.
+
+Reference: FedRAMP 20x Service Configuration requirements; Google Cloud documentation for Infrastructure Manager, Organization Policy and Cloud Asset Inventory.
