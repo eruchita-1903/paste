@@ -5,3 +5,13 @@ resource "google_storage_bucket" "secure_bucket" {
   uniform_bucket_level_access = true
   public_access_prevention    = "enforced"
 }
+
+
+NIST family	Already in CCM	Entries to check in Comply
+Access Control	Pending	AC-2(4), AC-6(8)
+Configuration Management	Pending	CM-2, CM-2(2), CM-2(3), CM-6, CM-7(1)
+Planning	Pending	PL-9, PL-10
+System and Services Acquisition	Pending	SA-5
+System and Communications Protection	Pending	SC-7(18), SC-45, SC-45(1)
+System and Information Integrity	Pending	SI-5
+Supply Chain Risk Management	Pending	SR-10
