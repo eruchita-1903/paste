@@ -15,3 +15,12 @@ System and Services Acquisition	Pending	SA-5
 System and Communications Protection	Pending	SC-7(18), SC-45, SC-45(1)
 System and Information Integrity	Pending	SI-5
 Supply Chain Risk Management	Pending	SR-10
+
+
+
+NIST control	CI – How it is implemented	CCM – What needs to be continuously monitored	Evidence
+AC-19 – Access Control for Mobile Devices	Restrict access to authorized mobile devices.	Verify whether previously authorized or revoked devices can still access resources.	Device compliance reports and access logs
+IR-9(4) – Exposure to Unauthorized Personnel	Establish procedures for handling personnel exposed to unauthorized information.	Verify whether required corrective actions are completed after an information spill.	Incident tickets and closure records
+SC-4 – Information in Shared System Resources	Ensure previous users' data is cleared before resource reuse.	Verify whether residual data is accessible to another user.	Data isolation and resource reuse test results
+SC-7(18) – Fail Secure	Ensure network protection remains effective during failures.	Verify whether restricted traffic remains blocked during component failures.	Firewall logs and controlled failure test results
+SC-12(1) – Availability	Maintain recovery mechanisms for encrypted information in case of key loss.	Verify whether encrypted data remains recoverable after simulated key loss.	Cloud KMS records and recovery test results
